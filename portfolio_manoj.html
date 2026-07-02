@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kothakota Manoj — AI Engineer</title>
+<meta name="description" content="Kothakota Manoj — AI-focused Computer Science student building LLM orchestration, RAG and agentic ML systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --surface:#121B2E;
+    --surface-2:#182339;
+    --line:#243354;
+    --text:#E8ECF4;
+    --text-dim:#8A97AC;
+    --gold:#D8A44C;
+    --teal:#5FD4C4;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:#0B1220;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+
+  /* background grid texture */
+  .grid-bg{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.18;
+    mask-image:radial-gradient(circle at 50% 0%, rgba(0,0,0,1) 0%, transparent 70%);
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 6vw;
+    backdrop-filter:blur(10px);
+    background:rgba(11,18,32,0.7);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-weight:700;font-size:1.05rem;letter-spacing:0.02em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:2rem;font-size:0.85rem;color:var(--text-dim);}
+  .nav-links a{transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);outline-offset:3px;border-radius:4px;
+  }
+  .nav-cta{
+    font-size:0.8rem;color:var(--bg);background:var(--gold);
+    padding:8px 16px;border-radius:100px;font-weight:600;
+  }
+  @media (max-width:768px){.nav-links{display:none;}}
+
+  section{padding:120px 6vw;position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:1rem;
+  }
+  .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(95,212,196,0.15);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding-top:160px;
+  }
+  .hero-top{display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;}
+  @media (max-width:900px){.hero-top{grid-template-columns:1fr;}}
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    font-weight:700;line-height:1.02;letter-spacing:-0.02em;
+    margin-bottom:1.1rem;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.role{
+    font-size:1.15rem;color:var(--text-dim);max-width:520px;margin-bottom:2rem;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:0.82rem;
+    padding:13px 22px;border-radius:8px;border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+  }
+  .btn-primary{background:var(--gold);color:#0B1220;border-color:var(--gold);font-weight:600;}
+  .btn-primary:hover{background:#e8b662;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+  .route-wrap{position:relative;}
+  .route-svg{width:100%;height:auto;}
+  .route-path{
+    fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 6;
+    stroke-dashoffset:1000;
+    animation:draw 3s ease-out forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .node circle{fill:var(--surface-2);stroke:var(--teal);stroke-width:2;}
+  .node text{fill:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;}
+  .node .coord{fill:var(--text-dim);font-size:9px;}
+  .node{opacity:0;animation:fadein .6s ease forwards;}
+
+  /* SECTION: journey / education */
+  .journey{border-top:1px solid var(--line);}
+  .journey-line{
+    position:relative;padding-left:32px;border-left:1px dashed var(--line);
+    margin-top:3rem;
+  }
+  .stop{position:relative;padding-bottom:3rem;}
+  .stop:last-child{padding-bottom:0;}
+  .stop::before{
+    content:'';position:absolute;left:-38px;top:4px;width:12px;height:12px;
+    border-radius:50%;background:var(--bg);border:2px solid var(--gold);
+  }
+  .stop .coord-label{font-size:0.75rem;color:var(--teal);}
+  .stop h3{font-size:1.3rem;margin:0.3rem 0 0.2rem;}
+  .stop .sub{color:var(--text-dim);font-size:0.92rem;margin-bottom:0.4rem;}
+  .stop .metric{
+    font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--gold);
+  }
+
+  /* EXPERIENCE + PROJECTS CARDS */
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:3rem;}
+  @media (max-width:900px){.card-grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:2rem;position:relative;overflow:hidden;transition:border-color .25s, transform .25s;
+  }
+  .card:hover{border-color:var(--gold);transform:translateY(-3px);}
+  .card .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.2rem;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--teal);
+    border:1px solid rgba(95,212,196,0.35);padding:4px 10px;border-radius:100px;
+  }
+  .card h3{font-size:1.25rem;margin-bottom:0.15rem;}
+  .card .meta{color:var(--text-dim);font-size:0.82rem;margin-bottom:1rem;}
+  .card ul{list-style:none;margin-top:0.8rem;}
+  .card li{
+    font-size:0.92rem;color:#C7CEDB;padding-left:18px;position:relative;margin-bottom:0.55rem;
+  }
+  .card li::before{content:'—';position:absolute;left:0;color:var(--gold);}
+  .card-links{display:flex;gap:14px;margin-top:1.2rem;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;}
+  .card-links a{color:var(--gold);border-bottom:1px solid transparent;}
+  .card-links a:hover{border-color:var(--gold);}
+
+  /* SKILLS */
+  .skill-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem;}
+  @media (max-width:900px){.skill-groups{grid-template-columns:repeat(2,1fr);}}
+  .skill-group h4{
+    font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--teal);
+    text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.9rem;
+  }
+  .skill-group .chip{
+    display:inline-block;margin:0 6px 8px 0;padding:6px 12px;font-size:0.82rem;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list{margin-top:2.5rem;border-top:1px solid var(--line);}
+  .cert-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:1.1rem 0;border-bottom:1px solid var(--line);gap:1rem;flex-wrap:wrap;
+  }
+  .cert-row .name{font-weight:500;}
+  .cert-row .issuer{color:var(--text-dim);font-size:0.85rem;}
+  .cert-row .date{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--gold);white-space:nowrap;}
+
+  /* FOOTER / CONTACT */
+  footer{
+    padding:100px 6vw 60px;text-align:center;border-top:1px solid var(--line);
+  }
+  footer h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1rem;}
+  footer p{color:var(--text-dim);max-width:480px;margin:0 auto 2.2rem;}
+  .footer-links{display:flex;justify-content:center;gap:1.6rem;margin-bottom:3rem;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;}
+  .footer-links a{color:var(--text-dim);transition:color .2s;}
+  .footer-links a:hover{color:var(--teal);}
+  .footer-bottom{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--text-dim);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .route-path{animation:none;stroke-dashoffset:0;}
+    .node{animation:none;opacity:1;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+
+  section h2.section-title{font-size:clamp(1.8rem,4vw,2.4rem);max-width:640px;}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="logo">MANOJ<span>.</span></div>
+  <div class="nav-links">
+    <a href="#journey">Journey</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+  </div>
+  <a class="nav-cta" href="mailto:manojkothakota09@gmail.com">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow">AI Development Internship — Open to work</div>
+      <h1>Kothakota Manoj builds<br>systems that <span class="accent">find the route.</span></h1>
+      <p class="role">AI-focused Computer Science student engineering end-to-end ML pipelines, LLM orchestration, and agentic systems — from clinical risk models to multilingual travel intelligence.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:manojkothakota09@gmail.com">✉ Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/manojkothakota" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/manoj-kothakota-3791703a2/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://leetcode.com/u/manojkothakota/" target="_blank" rel="noopener">LeetCode ↗</a>
+      </div>
+    </div>
+    <div class="route-wrap">
+      <svg class="route-svg" viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg">
+        <path class="route-path" d="M40,40 C40,140 200,60 200,160 S360,260 360,360" />
+        <g class="node" style="animation-delay:.3s">
+          <circle cx="40" cy="40" r="7"/>
+          <text x="56" y="36">LLM Orchestration</text>
+          <text class="coord" x="56" y="50">12.9° N — Groq LLaMA 3.3</text>
+        </g>
+        <g class="node" style="animation-delay:.9s">
+          <circle cx="200" cy="160" r="7"/>
+          <text x="216" y="156">RAG · Personalization</text>
+          <text class="coord" x="216" y="170">embeddings — trip history</text>
+        </g>
+        <g class="node" style="animation-delay:1.5s">
+          <circle cx="360" cy="360" r="7"/>
+          <text x="278" y="382">Route Optimization</text>
+          <text class="coord" x="278" y="396">NN + 2-opt TSP hybrid</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY / EDUCATION -->
+<section id="journey" class="journey reveal">
+  <div class="eyebrow">Waypoints</div>
+  <h2 class="section-title">The path so far</h2>
+  <div class="journey-line">
+    <div class="stop">
+      <div class="coord-label mono">SEP 2024 — PRESENT</div>
+      <h3>B.Tech CSE (AI), Amrita Vishwa Vidyapeetham</h3>
+      <div class="sub">Amaravati, Andhra Pradesh</div>
+      <div class="metric">CGPA 9.22</div>
+    </div>
+    <div class="stop">
+      <div class="coord-label mono">AUG 2020 — MAY 2022</div>
+      <h3>Ascent Classes — PCM</h3>
+      <div class="sub">Kadapa</div>
+      <div class="metric">96.12%</div>
+    </div>
+    <div class="stop">
+      <div class="coord-label mono">JUN 2019 — MAR 2020</div>
+      <h3>Sri Chaitanya Techno School — SSC</h3>
+      <div class="sub">Kadapa</div>
+      <div class="metric">96.4%</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="reveal">
+  <div class="eyebrow">Field work</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>AI Intern — IBM (AICTE Virtual Internship / SkillsBuild)</h3>
+      <div class="meta">Remote · Dec 2025 – Feb 2026</div>
+      <ul>
+        <li>Engineered supervised ML models for real-time physiological dehydration risk stratification, improving F1-score through iterative feature selection and cross-validated hyperparameter tuning.</li>
+        <li>Deployed a Flask + SQLite REST back-end integrated with a Streamlit inference front-end for sub-second clinical-grade risk classification.</li>
+        <li>Automated alerting workflows via n8n webhook orchestration, triggering context-aware email notifications on high-risk prediction events.</li>
+      </ul>
+      <div class="tag-row"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Streamlit</span><span class="tag">n8n</span></div>
+    </div>
+    <div class="card">
+      <h3>AI/ML Intern — ShadowFox</h3>
+      <div class="meta">Remote · Aug 2025</div>
+      <ul>
+        <li>Completed an intensive one-month virtual internship covering end-to-end ML development: preprocessing, feature engineering, and supervised learning pipelines.</li>
+        <li>Implemented and evaluated classification and regression models with Scikit-Learn and Python, certified by the program coordinator for outstanding performance.</li>
+        <li>Gained hands-on exposure to real-world AI/ML workflows in an MSME and ISO 9001-certified organization.</li>
+      </ul>
+      <div class="tag-row"><span class="tag">Scikit-Learn</span><span class="tag">Python</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <div class="eyebrow">Deployed routes</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>PRAYAN AI</h3>
+      <div class="meta">LLM Orchestration · RAG · Route Optimization — 2026</div>
+      <ul>
+        <li>Architected a full-stack AI travel platform (React 18 + FastAPI) powered by Groq LLaMA 3.3 70B, generating structured day-by-day multilingual itineraries with time-slot reasoning across 10 languages.</li>
+        <li>Implemented a Nearest Neighbor + 2-opt TSP hybrid for near-optimal multi-spot route optimization, reducing total travel distance over greedy-only baselines.</li>
+        <li>Applied a RAG-inspired personalization loop: past trip histories and missed-spot embeddings are retrieved at planning time to surface contextually relevant suggestions for repeat destinations.</li>
+        <li>Deployed on Render / Vercel / Supabase (PostgreSQL + Auth), with Cloudinary for media and dual Groq API key load balancing to sustain throughput under rate limits.</li>
+      </ul>
+      <div class="tag-row"><span class="tag">React 18</span><span class="tag">FastAPI</span><span class="tag">Groq LLaMA 3.3</span><span class="tag">Supabase</span><span class="tag">TSP / 2-opt</span></div>
+      <div class="card-links"><a href="https://prayan-ai.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/manojkothakota/prayan_AI" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="card">
+      <h3>AI Smart Dehydration Prevention System</h3>
+      <div class="meta">Clinical ML · Workflow Automation — 2025</div>
+      <ul>
+        <li>Developed a physiologically-grounded dehydration risk classifier using multi-variate feature engineering — weight-normalised intake, activity MET coefficients, ambient heat indices — for three-tier severity stratification.</li>
+        <li>Deployed an interactive Streamlit front-end with real-time inference.</li>
+        <li>Integrated an n8n agentic webhook pipeline for automated, risk-level-conditioned alert dispatch and electrolyte-replenishment guidance delivery.</li>
+      </ul>
+      <div class="tag-row"><span class="tag">Feature Engineering</span><span class="tag">Streamlit</span><span class="tag">n8n</span></div>
+      <div class="card-links"><a href="https://5umeuazb5kpdjwpnimkaud.streamlit.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/manojkothakota/dehydration-ai-based-detection-" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+  <div class="eyebrow">Instruments</div>
+  <h2 class="section-title">Technical skills</h2>
+  <div class="skill-groups">
+    <div class="skill-group">
+      <h4>Languages</h4>
+      <span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span>
+    </div>
+    <div class="skill-group">
+      <h4>ML / DL</h4>
+      <span class="chip">Supervised Learning</span><span class="chip">Feature Engineering</span><span class="chip">Model Deployment</span><span class="chip">LLM Integration</span><span class="chip">RAG</span>
+    </div>
+    <div class="skill-group">
+      <h4>Libraries</h4>
+      <span class="chip">TensorFlow</span><span class="chip">Scikit-Learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Flask</span>
+    </div>
+    <div class="skill-group">
+      <h4>Tools</h4>
+      <span class="chip">Git / GitHub</span><span class="chip">Streamlit</span><span class="chip">VS Code</span><span class="chip">n8n</span><span class="chip">Supabase</span><span class="chip">Groq API</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="reveal">
+  <div class="eyebrow">Stamped passport</div>
+  <h2 class="section-title">Certifications</h2>
+  <div class="cert-list">
+    <div class="cert-row">
+      <div><div class="name">Supervised ML: Regression &amp; Classification</div><div class="issuer">DeepLearning.AI</div></div>
+      <div class="date">MAY 2026</div>
+    </div>
+    <div class="cert-row">
+      <div><div class="name">Oracle Cloud Infrastructure 2025 AI Foundations Associate</div><div class="issuer">Oracle</div></div>
+      <div class="date">DEC 2025</div>
+    </div>
+    <div class="cert-row">
+      <div><div class="name">Make Agentic AI Work for You</div><div class="issuer">IBM</div></div>
+      <div class="date">DEC 2025</div>
+    </div>
+    <div class="cert-row">
+      <div><div class="name">5-Day AI Agents: Intensive Vibe Coding Course With Google</div><div class="issuer">Kaggle</div></div>
+      <div class="date">JUN 2026</div>
+    </div>
+    <div class="cert-row">
+      <div><div class="name">AI Skills Fest 2026</div><div class="issuer">Microsoft</div></div>
+      <div class="date">JUN 2026</div>
+    </div>
+    <div class="cert-row">
+      <div><div class="name">ML &amp; AI</div><div class="issuer">NIT Sikkim</div></div>
+      <div class="date">2025</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="reveal">
+  <div class="eyebrow" style="justify-content:center;">Destination</div>
+  <h2>Let's build the next route.</h2>
+  <p>Open to AI development internships and collaborations in LLM systems, RAG, and applied ML.</p>
+  <div class="footer-links">
+    <a href="mailto:manojkothakota09@gmail.com">manojkothakota09@gmail.com</a>
+    <a href="tel:+919182356716">+91 91823 56716</a>
+    <a href="https://github.com/manojkothakota" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/manoj-kothakota-3791703a2/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://leetcode.com/u/manojkothakota/" target="_blank" rel="noopener">LeetCode</a>
+  </div>
+  <div class="footer-bottom">Kothakota Manoj — built with HTML, CSS &amp; a little route optimization.</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
